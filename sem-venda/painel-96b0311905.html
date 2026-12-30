@@ -14,7 +14,7 @@ function d(){document.getElementById('l').innerHTML=D.v.map((v,i)=>`<div class="
 <div class="b"><a class="z" data-i="${i}" href="https://wa.me/?text=${encodeURIComponent(msg(v))}" target="_blank">Enviar</a><button data-i="${i}" data-c="1">Copiar</button><a href="${v.url}" target="_blank">Ver</a></div></div>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const v=D.v[b.dataset.i];if(b.dataset.c)navigator.clipboard.writeText(msg(v));E[v.rca]=1;localStorage.setItem(K,JSON.stringify(E));setTimeout(d,100)});d();
 
-const MOT=['Cliente fechado','Cliente inadimplente','Perdeu o prazo','Está devendo','Não compra mais','Não compra de Friato'];
+const MOT=['Cliente aberto','Cliente fechado','Cliente inadimplente','Perdeu o prazo','Está devendo','Não compra mais','Não compra de Friato'];
 const KR='sem-venda-resp-'+D.gerado,TODOS=new Set(D.v.flatMap(v=>v.c.map(c=>c.cod)));let R={};try{R=JSON.parse(localStorage.getItem(KR))||{}}catch(e){}
 function ler(t){let m='',n=0;for(let l of t.split('\n')){l=l.replace(/\*/g,'').trim();
  if(l.includes('Motivos de não positivação')){m='';continue}
